@@ -11,7 +11,7 @@ export async function POST(request: Request) {
     const resolvedCompany = (body.companyName || "").trim();
     const resolvedPhone = (body.phone || "").trim();
     const resolvedCountry = (body.country || "").trim();
-    const resolvedCategory = (body.businessCategory || body.projectType || "Other").trim();
+    const resolvedCategory = (body.businessCategory || body.projectType || "Business Partnership").trim();
     const resolvedProductRequirements = (body.productRequirements || "").trim();
     const resolvedEstimatedQuantity = (body.estimatedQuantity || "").trim();
     const resolvedMessage = (body.message || body.description || "").trim();

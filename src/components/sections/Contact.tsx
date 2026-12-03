@@ -6,18 +6,8 @@ import { useLanguage } from "@/context/LanguageContext";
 import { siteConfig } from "@/config/site";
 import { Reveal } from "@/components/ui/Reveal";
 
-const BUSINESS_CATEGORIES = [
-  "Clothing Import & Export",
-  "Garment & Textile Sourcing",
-  "Wholesale & B2B Trade",
-  "Fashion & Retail Partnership",
-  "Technology & AI Solutions",
-  "Web & Mobile App Development",
-  "Other Partnership",
-];
-
 export function Contact() {
-  const { t, inquiryCategory, setInquiryCategory } = useLanguage();
+  const { t } = useLanguage();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
@@ -27,19 +17,13 @@ export function Contact() {
     email: "",
     phone: "",
     country: "",
-    productRequirements: "",
-    estimatedQuantity: "",
     message: "",
   });
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-    if (name === "businessCategory") {
-      setInquiryCategory(value);
-      return;
-    }
     setFormData((prev) => ({
       ...prev,
       [name]: value,
@@ -55,10 +39,7 @@ export function Contact() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          businessCategory: inquiryCategory || "Clothing Import & Export",
-        }),
+        body: JSON.stringify(formData),
       });
 
       const data = await response.json();
@@ -76,11 +57,8 @@ export function Contact() {
           email: "",
           phone: "",
           country: "",
-          productRequirements: "",
-          estimatedQuantity: "",
           message: "",
         });
-        setInquiryCategory("Clothing Import & Export");
       } else {
         setStatus({
           type: "error",
@@ -266,74 +244,19 @@ export function Contact() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex flex-col gap-1.5">
-                      <label htmlFor="country" className={labelClass}>
-                        {t.contact.fields.country} <span className="text-[#3899DA]">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        id="country"
-                        name="country"
-                        required
-                        value={formData.country}
-                        onChange={handleChange}
-                        className={inputClass}
-                        placeholder="South Korea, India, China, etc."
-                      />
-                    </div>
-
-                    <div className="flex flex-col gap-1.5">
-                      <label htmlFor="businessCategory" className={labelClass}>
-                        {t.contact.fields.businessCategory} <span className="text-[#3899DA]">*</span>
-                      </label>
-                      <select
-                        id="businessCategory"
-                        name="businessCategory"
-                        required
-                        value={inquiryCategory}
-                        onChange={handleChange}
-                        className={inputClass}
-                      >
-                        {BUSINESS_CATEGORIES.map((category) => (
-                          <option key={category} value={category}>
-                            {category}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex flex-col gap-1.5">
-                      <label htmlFor="productRequirements" className={labelClass}>
-                        {t.contact.fields.productRequirements}
-                      </label>
-                      <input
-                        type="text"
-                        id="productRequirements"
-                        name="productRequirements"
-                        value={formData.productRequirements}
-                        onChange={handleChange}
-                        className={inputClass}
-                        placeholder="e.g., Cotton T-shirts, Hoodies, Custom App"
-                      />
-                    </div>
-
-                    <div className="flex flex-col gap-1.5">
-                      <label htmlFor="estimatedQuantity" className={labelClass}>
-                        {t.contact.fields.estimatedQuantity}
-                      </label>
-                      <input
-                        type="text"
-                        id="estimatedQuantity"
-                        name="estimatedQuantity"
-                        value={formData.estimatedQuantity}
-                        onChange={handleChange}
-                        className={inputClass}
-                        placeholder="e.g., 1,000 units / Monthly supply"
-                      />
-                    </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="country" className={labelClass}>
+                      {t.contact.fields.country} <span className="text-[#3899DA]">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="country"
+                      name="country"
+                      required
+                      value={formData.country}
+                      onChange={handleChange}
+                      className={inputClass}
+                    />
                   </div>
 
                   <div className="flex flex-col gap-1.5">
