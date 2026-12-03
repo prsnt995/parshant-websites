@@ -1,30 +1,34 @@
 export const siteConfig = {
-  name: "NOEUL ENTERPRISES",
-  tagline: "Building Ideas Into Technology",
+  name: "NOEUL Enterprises",
+  legalName: "NOEUL ENTERPRISES",
+  tagline: "Beyond Borders. Beyond Business.",
   url: "https://noeulenterprises.com",
-  description: "NOEUL ENTERPRISES is a technology-focused company creating AI models, websites, Android applications, iOS applications, and innovative digital projects.",
+  description:
+    "NOEUL Enterprises connects international markets through clothing import and export, global sourcing, fashion, advanced technology, and innovative business solutions.",
   owner: "Parshant",
   founder: "Parshant",
   role: "Founder & Chief Executive Officer",
   email: "noeulenterprises@gmail.com",
+  location: "South Korea",
   socials: {
     youtube: "https://www.youtube.com/@parshantinkore",
     github: "https://github.com/prshant995",
     instagram: "https://www.instagram.com/noeulenterprises/",
   },
   links: {
-    home: "/",
-    services: "#services",
-    ai: "#ai-solutions",
-    projects: "#projects",
-    about: "#about",
-    contact: "#contact",
+    home: "/#home",
+    about: "/#about",
+    business: "/#our-business",
+    importExport: "/#import-export",
+    technology: "/#technology",
+    brands: "/#our-brands",
+    globalNetwork: "/#global-network",
+    contact: "/#contact",
   },
   legal: {
     privacy: "/privacy",
     terms: "/terms",
     cookies: "/cookies",
     disclaimer: "/disclaimer",
-  }
+  },
 };
-

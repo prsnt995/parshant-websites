@@ -31,7 +31,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-lg font-bold text-foreground mb-2">2. Data We Collect</h2>
           <ul className="list-disc pl-5 space-y-1">
-            <li><strong>Contact form:</strong> name, email, phone/WhatsApp (optional), project type, description</li>
+            <li><strong>Contact & B2B inquiry form:</strong> full name, company name, business email, phone number (optional), country, business category, product requirements, estimated order quantity, message</li>
             <li><strong>Technical:</strong> IP address, browser, device, pages visited (via Firebase Analytics if consented)</li>
             <li><strong>Correspondence:</strong> emails you send to {legalConfig.controller.email}</li>
           </ul>

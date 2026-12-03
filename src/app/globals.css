@@ -2,40 +2,99 @@
 
 @theme {
   --color-background: #ffffff;
-  --color-foreground: #111827;
-  --color-primary: #111827;
+  --color-foreground: #17212d;
+  --color-primary: #3899da;
+  --color-primary-hover: #2c82bc;
   --color-primary-foreground: #ffffff;
-  --color-muted: #f8fafc;
-  --color-muted-foreground: #475569;
-  --color-border: #e2e8f0;
+  --color-secondary-text: #626c78;
+  --color-muted: #f9fafb;
+  --color-muted-foreground: #626c78;
+  --color-border: #e5e7eb;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   :root {
     --background: #ffffff;
-    --foreground: #111827;
-    --primary: #111827;
+    --foreground: #17212d;
+    --primary: #3899da;
     --primary-foreground: #ffffff;
-    --muted: #f8fafc;
-    --muted-foreground: #475569;
-    --border: #e2e8f0;
+    --secondary-text: #626c78;
+    --muted: #f9fafb;
+    --muted-foreground: #626c78;
+    --border: #e5e7eb;
   }
 
   * {
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground antialiased selection:bg-gray-200 selection:text-gray-900;
+    background-color: #ffffff;
+    color: #17212d;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: rgba(56, 153, 218, 0.16);
+    color: #17212d;
   }
 }
 
 @layer utilities {
   .section-padding {
-    @apply py-16 md:py-24;
+    @apply py-20 md:py-28;
   }
   .container {
-    @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@keyframes tradeDashFlow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes nodePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.7);
+    opacity: 0.12;
+  }
+}
+
+.animate-trade-flow {
+  animation: tradeDashFlow 2.2s linear infinite;
+}
+
+.animate-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-trade-flow,
+  .animate-node-pulse {
+    animation: none;
   }
 }

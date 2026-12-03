@@ -28,14 +28,18 @@ if (typeof window !== "undefined") {
 
 export interface ContactSubmission {
   name: string;
+  companyName?: string;
   email: string;
   phone?: string;
+  country?: string;
   projectType: string;
+  productRequirements?: string;
+  estimatedQuantity?: string;
   description: string;
 }
 
 /**
- * Save contact inquiry to Firebase Firestore using REST API for instant execution
+ * Save contact or B2B partnership inquiry to Firebase Firestore using REST API
  */
 export async function saveContactSubmission(data: ContactSubmission) {
   const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "noeulenterprise";
@@ -47,11 +51,15 @@ export async function saveContactSubmission(data: ContactSubmission) {
   const payload = {
     fields: {
       name: { stringValue: data.name },
+      companyName: { stringValue: data.companyName || "" },
       email: { stringValue: data.email },
       phone: { stringValue: data.phone || "" },
+      country: { stringValue: data.country || "" },
       projectType: { stringValue: data.projectType },
+      productRequirements: { stringValue: data.productRequirements || "" },
+      estimatedQuantity: { stringValue: data.estimatedQuantity || "" },
       description: { stringValue: data.description },
-      source: { stringValue: "website_contact_form" },
+      source: { stringValue: "website_b2b_inquiry_form" },
       createdAt: { timestampValue: new Date().toISOString() },
     },
   };
@@ -98,4 +106,3 @@ export async function saveContactSubmission(data: ContactSubmission) {
 }
 
 export { app, db, auth, analytics, firebaseConfig };
-

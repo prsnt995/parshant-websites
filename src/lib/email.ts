@@ -3,17 +3,40 @@ import { siteConfig } from "@/config/site";
 
 export interface ContactEmailPayload {
   name: string;
+  companyName?: string;
   email: string;
   phone?: string;
+  country?: string;
   projectType: string;
+  productRequirements?: string;
+  estimatedQuantity?: string;
   description: string;
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 /**
- * Send email notification directly to site owner when a visitor submits a contact form message.
+ * Send email notification directly to site owner when a visitor submits a business inquiry.
  */
 export async function sendContactNotificationEmail(payload: ContactEmailPayload) {
-  const { name, email, phone, projectType, description } = payload;
+  const {
+    name,
+    companyName,
+    email,
+    phone,
+    country,
+    projectType,
+    productRequirements,
+    estimatedQuantity,
+    description,
+  } = payload;
   const targetEmail = process.env.NOTIFICATION_EMAIL || siteConfig.email;
 
   const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";
@@ -24,7 +47,7 @@ export async function sendContactNotificationEmail(payload: ContactEmailPayload)
   if (smtpUser && smtpPass && !smtpPass.startsWith("your_")) {
     try {
       const cleanPass = smtpPass.replace(/\s+/g, "");
-      
+
       const transportConfig = smtpHost.includes("gmail")
         ? {
             service: "gmail",
@@ -45,44 +68,70 @@ export async function sendContactNotificationEmail(payload: ContactEmailPayload)
 
       const transporter = nodemailer.createTransport(transportConfig);
 
+      const safeName = escapeHtml(name);
+      const safeCompany = escapeHtml(companyName || "Not provided");
+      const safeEmail = escapeHtml(email);
+      const safePhone = escapeHtml(phone || "Not provided");
+      const safeCountry = escapeHtml(country || "Not provided");
+      const safeCategory = escapeHtml(projectType);
+      const safeRequirements = escapeHtml(productRequirements || "Not specified");
+      const safeQuantity = escapeHtml(estimatedQuantity || "Not specified");
+      const safeDescription = escapeHtml(description);
+
       const mailOptions = {
         from: `"${siteConfig.name} Website" <${smtpUser}>`,
         to: targetEmail,
         replyTo: `"${name}" <${email}>`,
-        subject: `🚨 New Message from ${name} (${projectType})`,
+        subject: `New Business Inquiry: ${companyName ? `${companyName} — ` : ""}${name} (${projectType})`,
         html: `
-          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff;">
-            <div style="border-bottom: 2px solid #4f46e5; padding-bottom: 16px; margin-bottom: 24px;">
-              <h2 style="color: #1e293b; margin: 0 0 6px 0; font-size: 22px;">New Website Inquiry</h2>
-              <p style="color: #64748b; margin: 0; font-size: 14px;">A user sent you a message from ${siteConfig.name} website.</p>
+          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 620px; margin: 0 auto; padding: 28px; border: 1px solid #E5E7EB; border-radius: 14px; background-color: #FFFFFF;">
+            <div style="border-bottom: 2px solid #3899DA; padding-bottom: 16px; margin-bottom: 24px;">
+              <h2 style="color: #17212D; margin: 0 0 6px 0; font-size: 22px;">New B2B Partnership Inquiry</h2>
+              <p style="color: #626C78; margin: 0; font-size: 14px;">Submitted from the ${siteConfig.name} corporate website.</p>
             </div>
             
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 14px;">
               <tr>
-                <td style="padding: 8px 0; color: #64748b; font-weight: 600; width: 140px;">Sender Name:</td>
-                <td style="padding: 8px 0; color: #0f172a; font-weight: 500;">${name}</td>
+                <td style="padding: 8px 0; color: #626C78; font-weight: 600; width: 170px;">Full Name:</td>
+                <td style="padding: 8px 0; color: #17212D; font-weight: 500;">${safeName}</td>
               </tr>
               <tr>
-                <td style="padding: 8px 0; color: #64748b; font-weight: 600;">Sender Email:</td>
-                <td style="padding: 8px 0;"><a href="mailto:${email}" style="color: #4f46e5; text-decoration: none; font-weight: 500;">${email}</a></td>
+                <td style="padding: 8px 0; color: #626C78; font-weight: 600;">Company Name:</td>
+                <td style="padding: 8px 0; color: #17212D; font-weight: 500;">${safeCompany}</td>
               </tr>
               <tr>
-                <td style="padding: 8px 0; color: #64748b; font-weight: 600;">Phone / WhatsApp:</td>
-                <td style="padding: 8px 0; color: #0f172a;">${phone || "Not provided"}</td>
+                <td style="padding: 8px 0; color: #626C78; font-weight: 600;">Business Email:</td>
+                <td style="padding: 8px 0;"><a href="mailto:${safeEmail}" style="color: #3899DA; text-decoration: none; font-weight: 500;">${safeEmail}</a></td>
               </tr>
               <tr>
-                <td style="padding: 8px 0; color: #64748b; font-weight: 600;">Project Type:</td>
-                <td style="padding: 8px 0;"><span style="background: #e0e7ff; color: #3730a3; padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600;">${projectType}</span></td>
+                <td style="padding: 8px 0; color: #626C78; font-weight: 600;">Phone Number:</td>
+                <td style="padding: 8px 0; color: #17212D;">${safePhone}</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; color: #626C78; font-weight: 600;">Country:</td>
+                <td style="padding: 8px 0; color: #17212D;">${safeCountry}</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; color: #626C78; font-weight: 600;">Business Category:</td>
+                <td style="padding: 8px 0;"><span style="background: #EAF4FB; color: #3899DA; padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600;">${safeCategory}</span></td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; color: #626C78; font-weight: 600;">Product Requirements:</td>
+                <td style="padding: 8px 0; color: #17212D;">${safeRequirements}</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; color: #626C78; font-weight: 600;">Est. Order Quantity:</td>
+                <td style="padding: 8px 0; color: #17212D;">${safeQuantity}</td>
               </tr>
             </table>
 
             <div style="margin-bottom: 24px;">
-              <h3 style="color: #334155; font-size: 15px; margin: 0 0 8px 0;">Message Content:</h3>
-              <div style="background-color: #f8fafc; padding: 16px; border-left: 4px solid #4f46e5; border-radius: 6px; color: #334155; line-height: 1.6; white-space: pre-wrap;">${description}</div>
+              <h3 style="color: #17212D; font-size: 15px; margin: 0 0 8px 0;">Message:</h3>
+              <div style="background-color: #F9FAFB; padding: 16px; border-left: 4px solid #3899DA; border-radius: 6px; color: #17212D; line-height: 1.6; white-space: pre-wrap;">${safeDescription}</div>
             </div>
 
-            <div style="border-top: 1px solid #e2e8f0; padding-top: 16px; font-size: 12px; color: #94a3b8; text-align: center;">
-              💡 <strong>Tip:</strong> Simply reply to this email in your inbox to respond directly to <strong>${name}</strong> (${email}).
+            <div style="border-top: 1px solid #E5E7EB; padding-top: 16px; font-size: 12px; color: #626C78; text-align: center;">
+              Reply directly to this email to respond to <strong>${safeName}</strong> (${safeEmail}).
             </div>
           </div>
         `,
@@ -101,4 +150,3 @@ export async function sendContactNotificationEmail(payload: ContactEmailPayload)
     return { sent: false, error: "SMTP credentials not configured" };
   }
 }
-
